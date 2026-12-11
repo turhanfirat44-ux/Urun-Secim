@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tane44 | Shopify Ürün Karar Ağacı</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px system-ui,Arial,sans-serif;background:#f3f6fb;color:#19314d}
+header{background:linear-gradient(135deg,#102b50,#17689b);color:white;text-align:center;padding:30px 15px;border-radius:0 0 25px 25px}
+.brand{font-size:26px;font-weight:850;letter-spacing:2px;color:#ffd77a}
+.hero-art{font-size:35px;margin:16px 0}
+h1{font-size:23px;margin:12px 0}
+header p{font-size:13px;line-height:1.6;color:#e4efff}
+.tag{display:inline-block;background:#ffffff25;border:1px solid #ffffff50;padding:7px 13px;border-radius:20px;font-size:12px}
+.flow{max-width:550px;margin:20px auto;padding:0 14px}
+.node{display:flex;align-items:center;justify-content:space-between;width:100%;background:white;border:1px solid #b8cde2;border-left:5px solid #2673ac;border-radius:12px;padding:15px 12px;color:#183c62;text-align:left;font-size:14px;font-weight:650;box-shadow:0 3px 9px #102b5010;cursor:pointer}
+.node small{display:block;color:#2673ac;font-size:11px;margin-top:5px;font-weight:500}
+.num{display:inline-block;background:#e8f3ff;color:#155c91;border-radius:8px;padding:7px;margin-right:8px}
+.arrow{text-align:center;color:#7490a9;font-size:20px;height:27px}
+.split{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.result{border-radius:12px;padding:15px;text-align:left;font-weight:700;cursor:pointer;border:1px solid}
+.yes{background:#e3f5e9;color:#24683c;border-color:#8cbe9b}
+.revise{background:#fff5d9;color:#89611a;border-color:#dec184}
+.no{background:#ffebe8;color:#a03f32;border-color:#dba69f}
+.hint{text-align:center;font-size:12px;color:#65758a;line-height:1.6}
+footer{text-align:center;padding:24px 12px;color:#65758a;font-size:12px}
+.shade{position:fixed;inset:0;background:#071b35b8;display:none;align-items:flex-end;justify-content:center;z-index:10}
+.shade.open{display:flex}
+.sheet{background:white;width:100%;max-width:550px;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:23px;box-shadow:0 0 35px #0003}
+.sheet h2{color:#153e66;font-size:20px}
+.sheet p{line-height:1.7}
+.rule{background:#eaf3fc;border-radius:10px;padding:12px;font-size:13px}
+.infographics{display:grid;gap:12px;margin:15px 0}
+.infographics img{width:100%;height:auto;border:1px solid #d5e0ed;border-radius:10px}
+.close{background:#174c7b;color:white;border:0;border-radius:10px;padding:13px;width:100%;font-size:15px;cursor:pointer}
+@media(min-width:700px){.shade{align-items:center}.sheet{border-radius:20px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">TANE44</div>
+<div class="hero-art">🛒 📦 💻 📊</div>
+<h1>Akıllı Ürün Seçim ve Karar Ağacı</h1>
+<p>Shopify E-Ticaret Ürün Araştırma Sistemi</p>
+<div class="tag">8 Aşamalı İnteraktif Karar Sistemi</div>
+<p>Türkiye ve Avrupa pazarları için ürün analizi</p>
+</header>
+<main class="flow">
+<p class="hint">Her aşamanın üzerine dokunarak ayrıntıları inceleyin.</p>
+<div id="steps"></div>
+<div class="split">
+<button class="result yes" onclick="openInfo('yes')">✓ SATIŞA BAŞLA</button>
+<button class="result revise" onclick="openInfo('revise')">↻ REVİZYON YAP</button>
+<button class="result no" onclick="openInfo('no')">✕ ÜRÜNDEN VAZGEÇ</button>
+</div>
+<p class="hint">Bir aşamada sorun varsa önce düzeltme imkânını araştırın. Yasal uygunluk sağlanmadan satış yapmayın.</p>
+</main>
+<footer>
+<strong>Tane44</strong>
+<p>Hazırlayan: Turhan Fırat</p>
+<p>© 2026 Tane44</p>
+</footer>
+<div class="shade" id="shade" onclick="if(event.target===this)closeInfo()">
+<section class="sheet" role="dialog" aria-modal="true" aria-labelledby="ttl">
+<h2 id="ttl"></h2>
+<p id="txt"></p>
+<div class="rule" id="rule"></div>
+<div class="infographics" id="infographics"></div>
+<button class="close" onclick="closeInfo()">Karar Ağacına Dön</button>
+</section>
+</div>
+<script>
+const steps=[
+{title:"Ürün ve Müşteri Uyumu",question:"Ürünü ve müşteriyi yeterince tanıyor muyum?",detail:"Ürünün çözdüğü sorunu, hedef müşteriyi ve kullanım koşullarını araştır. Ürünü dene, müşteri yorumlarını incele ve kullanıcılarla konuş. Kişisel deneyimin olması şart değildir.",rule:"Karar: Ürün ve müşteri yeterince anlaşılmıyorsa önce araştır. Bilgi edinilemiyorsa ürünü ele."},
+{title:"Satın Alma Motivasyonu",question:"Müşterinin satın almak için güçlü bir nedeni var mı?",detail:"Ürün zorunlu, acil, işlevsel, konfor sağlayan veya zevk amaçlı olabilir. Müşterinin hangi ihtiyacına cevap verdiğini ve neden şimdi satın alacağını belirle.",rule:"Karar: Güçlü bir satın alma nedeni bulunamıyorsa hedef kitleyi veya ürün teklifini değiştir."},
+{title:"Pazar Talebi",question:"Gerçek ve doğrulanabilir talep var mı?",detail:"Google Trends, pazar yeri yorumları, arama eğilimleri, rakip satış işaretleri ve müşteri görüşmelerini birlikte değerlendir. Türkiye ve Avrupa pazarlarını ayrı incele. Tek bir veri kaynağına güvenme.",rule:"Karar: Talep kanıtı yetersizse farklı kaynaklardan doğrula. Kanıt bulunamazsa beklet veya ele."},
+{title:"Rekabet ve Farklılaşma",question:"Rakiplerden tercih edilmek için avantajım var mı?",detail:"Rakiplerin fiyatlarını, müşteri şikâyetlerini, ürün kalitesini, teslimatlarını ve reklamlarını incele. Daha iyi kalite, farklı özellik, paketleme veya müşteri deneyimi sunup sunamayacağını değerlendir.",rule:"Karar: Anlamlı rekabet avantajı oluşturulamıyorsa ürün teklifini yeniden tasarla."},
+{title:"Tedarik ve Lojistik",question:"Güvenilir tedarik ve teslimat mümkün mü?",detail:"Birden fazla tedarikçiden fiyat ve numune al. Ürün kalitesini, stok sürekliliğini, kargo süresini, hasar riskini, iade işlemlerini ve tedarikçi güvenilirliğini değerlendir.",rule:"Karar: Tedarik veya teslimat güvenilir değilse alternatif tedarikçi ve lojistik çözümü ara."},
+{title:"Yasal Uygunluk ve Güvenlik",question:"Ürün hedef pazarda yasal olarak satılabilir mi?",detail:"Ürün güvenliği, gerekli belgeler, etiketleme, marka hakları, tüketici hakları, ithalat ve vergi yükümlülüklerini kontrol et. Avrupa Birliği ülkelerinin ilgili kurallarını ayrıca değerlendir.",rule:"Karar: Gerekli yasal uygunluk sağlanamıyorsa satışa geçme."},
+{title:"Net Kârlılık Analizi",question:"Bütün maliyetlerden sonra yeterli kâr kalıyor mu?",detail:"Satış fiyatından ürün maliyeti, kargo, ödeme komisyonları, platform giderleri, vergiler, reklam, beklenen iade ve diğer değişken giderleri çıkar. Türkiye ve her Avrupa pazarı için ayrı hesaplama yap.",rule:"Karar: Hedef kâr yoksa fiyat, tedarik, reklam ve lojistik maliyetlerini iyileştir. Düzelmiyorsa ürünü ele."},
+{title:"Pilot Satış ve Doğrulama",question:"Küçük ölçekli gerçek satış testi başarılı mı?",detail:"Önceden belirlenen sınırlı bütçeyle reklam ve satış testi yap. Siparişleri, müşteri edinme maliyetini, dönüşüm oranını, iadeleri ve gerçek katkı kârını ölç. Sonuçları pazar bazında değerlendir.",rule:"Karar: Hedefler sağlanırsa kontrollü büyü. Sağlanmazsa sınırlı revizyon testi yap veya ürünü durdur."}
+];
+const results={
+yes:{title:"Sonuç: Satışa Başla",detail:"Sekiz aşamanın tamamı olumluysa ve gerçek pilot satış hedefleri sağlandıysa başarılı pazarda kontrollü büyümeye geç. Stok, nakit akışı, müşteri memnuniyeti ve kârlılığı düzenli izle.",rule:"Karar: Yalnızca doğrulanan pazarda, ölçülebilir hedeflerle büyü."},
+revise:{title:"Sonuç: Revizyon Yap",detail:"Ürünün potansiyeli varsa ancak fiyat, reklam, hedef kitle, tedarik veya teslimatta düzeltilebilir sorunlar bulunuyorsa sınırlı iyileştirme yap ve ilgili aşamayı yeniden değerlendir.",rule:"Karar: Önceden belirlenen süre ve bütçe sınırları içinde tekrar test et."},
+no:{title:"Sonuç: Üründen Vazgeç",detail:"Talep doğrulanamıyorsa, güvenilir tedarik kurulamıyorsa, yasal uygunluk sağlanamıyorsa veya makul iyileştirmelere rağmen kârlılık oluşmuyorsa ürünü ele.",rule:"Karar: Daha uygun bir ürün araştırmasına başla."}
+};
+const imageGroups=[
+["E8"],["2A"],["6F"],["7B","93","9A","E1"],["D4"],["CA"],["75","E3"],["28"]
+];
+const imageFiles={
+"E8":"E8.png","2A":"2A.png","6F":"6F.png",
+"7B":"7B.png","93":"93.png","9A":"9A.png","E1":"E1.png",
+"D4":"D4.png","CA":"CA.png","75":"75.png",
+"E3":"E3.png","28":"28.png"
+};
+const container=document.getElementById("steps");
+steps.forEach((s,i)=>{
+const button=document.createElement("button");
+button.className="node";
+button.type="button";
+const label=document.createElement("div");
+const number=document.createElement("span");
+number.className="num";
+number.textContent=i+1;
+label.appendChild(number);
+label.appendChild(document.createTextNode(s.title));
+const small=document.createElement("small");
+small.textContent=s.question+" · Ayrıntıları Gör ⓘ";
+label.appendChild(small);
+button.appendChild(label);
+button.addEventListener("click",()=>openInfo(i));
+container.appendChild(button);
+if(i<steps.length-1){
+const arrow=document.createElement("div");
+arrow.className="arrow";
+arrow.textContent="↓";
+container.appendChild(arrow);
+}
+});
+function openInfo(key){
+const data=typeof key==="number"?steps[key]:results[key];
+if(!data)return;
+document.getElementById("ttl").textContent=data.title;
+document.getElementById("txt").textContent=data.detail;
+document.getElementById("rule").textContent=data.rule;
+const gallery=document.getElementById("infographics");
+gallery.replaceChildren();
+if(typeof key==="number"){
+imageGroups[key].forEach(code=>{
+const img=document.createElement("img");
+img.src="https://raw.githubusercontent.com/turhanfirat44-ux/Urun-Secim/main/"+imageFiles[code];
+img.alt="Bölüm "+(key+1)+" görseli "+code;
+img.loading="lazy";
+gallery.appendChild(img);
+});
+}
+document.getElementById("shade").classList.add("open");
+}
+function closeInfo(){
+document.getElementById("shade").classList.remove("open");
+}
+document.addEventListener("keydown",function(e){
+if(e.key==="Escape")closeInfo();
+});
+</script>
+</body>
+</html>
